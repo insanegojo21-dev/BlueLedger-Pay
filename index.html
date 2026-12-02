@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueLedger Pay | Secure Payments</title>
+<meta name="theme-color" content="#101b35">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial, sans-serif;
+  background:#f3f6fc;
+  color:#17233d;
+  min-height:100vh;
+}
+header{
+  background:#101b35;
+  color:white;
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:#48c6a8}
+.tag{font-size:12px;color:#bdc9df}
+main{
+  max-width:1050px;
+  margin:45px auto;
+  padding:0 18px;
+}
+.hero{text-align:center;margin-bottom:30px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{color:#68758c;line-height:1.6}
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:27px;
+  box-shadow:0 8px 30px #17233d0c;
+}
+.card h2{font-size:20px;margin-bottom:20px}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:17px 0 8px;
+}
+input,textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #dce3ef;
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+}
+input:focus,textarea:focus{border-color:#2868dc}
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#2868dc;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+}
+button:hover{background:#1d54b8}
+button:disabled{opacity:.6;cursor:not-allowed}
+.qr-area{
+  background:#f5f8fd;
+  border:2px dashed #cbd6e7;
+  border-radius:14px;
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+.qr-placeholder{color:#64738c;line-height:1.7}
+.qr-placeholder .symbol{font-size:45px;margin-bottom:10px}
+.amount{
+  font-size:32px;
+  font-weight:800;
+  color:#17233d;
+  margin:15px 0;
+}
+.notice{
+  background:#fff7e6;
+  color:#79530c;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:18px;
+}
+.result{
+  display:none;
+  background:#edf8f4;
+  border-radius:12px;
+  padding:15px;
+  margin-top:18px;
+  line-height:1.7;
+}
+.reference{font-weight:bold;word-break:break-all}
+footer{
+  text-align:center;
+  color:#8290a6;
+  font-size:12px;
+  padding:25px;
+}
+.secure{color:#16876d;font-size:13px;margin-top:15px}
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr}
+  main{margin:28px auto}
+  .hero h1{font-size:26px}
+  header{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BlueLedger <span>Pay</span></div>
+  <div class="tag">PAYMENT PORTAL</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Simple. Secure. Payments.</h1>
+    <p>Enter your payment details to create a payment request.</p>
+  </section>
+
+  <div class="layout">
+
+    <section class="card">
+      <h2>Payment Details</h2>
+
+      <form id="paymentForm">
+        <label for="customer">Customer Name</label>
+        <input id="customer" type="text"
+          placeholder="Enter your name" required maxlength="70">
+
+        <label for="service">Service Description</label>
+        <input id="service" type="text"
+          placeholder="What are you paying for?" required maxlength="100">
+
+        <label for="amount">Payment Amount (INR)</label>
+        <input id="amount" type="number"
+          placeholder="Enter amount" min="1" max="1000000"
+          step="0.01" required>
+
+        <button type="submit">Create Payment Request</button>
+      </form>
+
+      <p class="secure">🔒 Your payment request is created on this device.</p>
+    </section>
+
+    <section class="card">
+      <h2>Payment Summary</h2>
+
+      <div class="qr-area" id="qrArea">
+        <div class="qr-placeholder">
+          <div class="symbol">▦</div>
+          <strong>IOB Merchant QR</strong>
+          <p>Bank integration is not connected yet.</p>
+        </div>
+      </div>
+
+      <div id="summary" style="display:none">
+        <p style="margin-top:20px;color:#68758c">Amount to pay</p>
+        <div class="amount" id="displayAmount">₹0.00</div>
+        <p><strong>Customer:</strong> <span id="displayCustomer"></span></p>
+        <p style="margin-top:8px"><strong>Service:</strong> <span id="displayService"></span></p>
+        <p style="margin-top:8px"><strong>Reference:</strong></p>
+        <p class="reference" id="displayReference"></p>
+      </div>
+
+      <div class="notice">
+        <strong>Payment integration pending</strong><br>
+        This demonstration does not generate an actual IOB QR code,
+        initiate a bank payment, or confirm money received.
+        Connect the approved IOB merchant integration to enable real payments.
+      </div>
+
+      <div class="result" id="result">
+        <strong>Payment request created.</strong><br>
+        Status: <strong>Awaiting bank integration</strong>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 BlueLedger Pay. Payment portal demonstration.
+</footer>
+
+<script>
+const form = document.getElementById("paymentForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const customer = document.getElementById("customer").value.trim();
+  const service = document.getElementById("service").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!customer || !service || !Number.isFinite(amount) ||
+      amount < 1 || amount > 1000000) {
+    alert("Please enter valid payment details.");
+    return;
+  }
+
+  const reference = "BLP-" +
+    Date.now().toString(36).toUpperCase() +
+    "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+  document.getElementById("displayCustomer").textContent = customer;
+  document.getElementById("displayService").textContent = service;
+  document.getElementById("displayAmount").textContent =
+    amount.toLocaleString("en-IN", {
+      style: "currency",
+      currency: "INR"
+    });
+  document.getElementById("displayReference").textContent = reference;
+
+  document.getElementById("summary").style.display = "block";
+  document.getElementById("result").style.display = "block";
+});
+</script>
+
+</body>
+</html>
